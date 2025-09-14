@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Buyer Lead Intake App -Clone the Repo [https://github.com/InduS37/Buyer-Lead.git]
 
-## Getting Started
+A simple Buyer Lead Intake web application to capture, list, and manage buyer leads. Built with Next.js, TypeScript, and Supabase.
 
-First, run the development server:
+Features
 
-```bash
+Add new buyer leads with details like full name, email, phone, city, property type, BHK, budget, purpose, timeline, source, notes, and tags.
+
+View a list of all buyer leads.
+
+Edit and delete existing leads.
+
+CSV import/export of buyer data.
+
+Ownership enforced: users can only edit/delete their own leads.
+
+Supabase authentication enabled (email/password or magic link) — frontend login not implemented yet.
+
+Tech Stack
+
+Frontend: Next.js (App Router) + TypeScript
+
+Database: Supabase (PostgreSQL)
+
+Validation: Zod
+
+Auth: Supabase (enabled, but no frontend login page implemented)
+
+UI: Tailwind CSS (for styling forms and tables)
+
+Folder Structure
+app/
+ ├─ buyers/
+ │   ├─ new/           # Page for adding a new buyer
+ │   └─ page.tsx       # Buyers list page
+components/
+ ├─ BuyerForm.tsx      # Form component for adding/editing buyer
+ ├─ BuyerTable.tsx     # Table component for listing buyers
+ └─ LogoutButton.tsx   # Optional logout button for future auth
+lib/
+ └─ supabaseClient.ts  # Supabase client initialization
+
+Setup Instructions
+
+Clone the repository
+
+git clone https://github.com/InduS37/Buyer-Lead.git
+cd Buyer-Lead
+
+
+Install dependencies
+
+npm install
+
+
+Setup environment variables
+
+Create a .env.local file in the root with:
+
+NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
+
+
+Replace <your-supabase-url> and <your-supabase-anon-key> with your Supabase project details.
+
+Run the development server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000
+ to view the app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Supabase Setup
 
-## Learn More
+Enable email authentication in Supabase (Magic link or Email/Password).
 
-To learn more about Next.js, take a look at the following resources:
+Create a table buyers with the following columns:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Column	Type
+id	UUID (Primary Key)
+fullName	VARCHAR(80)
+email	VARCHAR(255)
+phone	VARCHAR(15)
+city	ENUM(...)
+propertyType	ENUM(...)
+bhk	ENUM(...)
+purpose	ENUM(...)
+budgetMin	INT
+budgetMax	INT
+timeline	ENUM(...)
+source	ENUM(...)
+status	ENUM(...)
+notes	TEXT
+tags	TEXT[]
+ownerId	UUID
+updatedAt	TIMESTAMP
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+buyer_history table tracks changes (optional for now).
 
-## Deploy on Vercel
+Usage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Go to /buyers/new to add a new lead.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Go to /buyers to view the list of buyers, edit, or delete.
+
+CSV import/export is available from the list page.
+
+Notes
+
+Authentication is enabled in Supabase, but frontend login/signup is not implemented.
+
+All users can read all buyers; editing/deleting is limited to ownerId.
+
+This project is prepared for further enhancements like full authentication flow, role-based access, and UI improvements.
+
+License
+
+MIT License
